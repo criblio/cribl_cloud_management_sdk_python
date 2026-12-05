@@ -24,8 +24,11 @@ paths:
       summary: Get the health status of the application
       tags:
         - health
+      x-cribl-sdk-group: health
+      x-cribl-sdk-name-override: get
       x-speakeasy-group: health
       x-speakeasy-name-override: get
+      x-cribl-sdk-include: true
   /v1/organizations/{organizationId}/api-credentials:
     get:
       description: Get a list of all API Credentials for the specified Organization.
@@ -54,8 +57,11 @@ paths:
       summary: List API Credentials for an Organization
       tags:
         - apiCredentials
+      x-cribl-sdk-group: apiCredentials
+      x-cribl-sdk-name-override: list
       x-speakeasy-group: apiCredentials
       x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
     post:
       description: Create a new API Credential for the specified Organization.
       operationId: v1.apiCredentials.createApiCredential
@@ -97,8 +103,11 @@ paths:
       summary: Create an API Credential
       tags:
         - apiCredentials
+      x-cribl-sdk-group: apiCredentials
+      x-cribl-sdk-name-override: create
       x-speakeasy-group: apiCredentials
       x-speakeasy-name-override: create
+      x-cribl-sdk-include: true
   /v1/organizations/{organizationId}/api-credentials/{apiCredentialId}:
     patch:
       description: Update the specified API Credential.
@@ -139,8 +148,11 @@ paths:
       summary: Update an API Credential
       tags:
         - apiCredentials
+      x-cribl-sdk-group: apiCredentials
+      x-cribl-sdk-name-override: update
       x-speakeasy-group: apiCredentials
       x-speakeasy-name-override: update
+      x-cribl-sdk-include: true
     delete:
       description: Delete the specified API Credential.
       operationId: v1.apiCredentials.deleteApiCredential
@@ -172,8 +184,11 @@ paths:
       summary: Delete an API Credential
       tags:
         - apiCredentials
+      x-cribl-sdk-group: apiCredentials
+      x-cribl-sdk-name-override: delete
       x-speakeasy-group: apiCredentials
       x-speakeasy-name-override: delete
+      x-cribl-sdk-include: true
     get:
       description: Get the specified API Credential.
       operationId: v1.apiCredentials.getApiCredential
@@ -209,8 +224,266 @@ paths:
       summary: Get an API Credential
       tags:
         - apiCredentials
+      x-cribl-sdk-group: apiCredentials
+      x-cribl-sdk-name-override: get
       x-speakeasy-group: apiCredentials
       x-speakeasy-name-override: get
+      x-cribl-sdk-include: true
+  /v1/organizations/{organizationId}/billing/credits/contracts-utilization:
+    get:
+      description: Get cumulative credit utilization data grouped by contract period
+        for the specified Organization.
+      operationId: v1.billing.getContractsUtilization
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The <code>id</code> of the Organization.
+          schema:
+            type: string
+        - name: startingOn
+          required: true
+          in: query
+          description: "Inclusive start of the query date range in ISO 8601 format. Must
+            be before <code>endingBefore</code>. Minimum range is 1 day. Maximum
+            range depends on <code>window</code>: 6 months for
+            <code>daily</code>, 7 years for <code>monthly</code>."
+          schema:
+            format: date-time
+            example: 2025-05-01T00:00:00.000Z
+            type: string
+        - name: endingBefore
+          required: true
+          in: query
+          description: "Exclusive end of the query date range in ISO 8601 format. Must be
+            after <code>startingOn</code>. Minimum range is 1 day. Maximum range
+            depends on <code>window</code>: 6 months for <code>daily</code>, 7
+            years for <code>monthly</code>."
+          schema:
+            format: date-time
+            example: 2025-06-01T00:00:00.000Z
+            type: string
+        - name: window
+          required: true
+          in: query
+          description: "Aggregation granularity for credit utilization data. Determines
+            the maximum allowed date range: up to 6 months for
+            <code>daily</code>, 7 years for <code>monthly</code>."
+          schema:
+            $ref: "#/components/schemas/BillingWindow"
+      responses:
+        "200":
+          description: Contract credit utilization data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContractsUtilizationResponseDTO"
+        default:
+          description: Default error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultErrorDTO"
+      summary: Get contract credit utilization
+      tags:
+        - billing
+      x-cribl-sdk-group: billing.credits.contractsUtilization
+      x-cribl-sdk-name-override: list
+      x-speakeasy-group: billing.credits.contractsUtilization
+      x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
+  /v1/organizations/{organizationId}/billing/credits/timeseries:
+    get:
+      description: Get credit consumption timeseries data for the specified
+        Organization, broken down by dimensions such as product and usage type.
+      operationId: v1.billing.getCreditsTimeseries
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The <code>id</code> of the Organization.
+          schema:
+            type: string
+        - name: startingOn
+          required: true
+          in: query
+          description: "Inclusive start of the query date range in ISO 8601 format. Must
+            be before <code>endingBefore</code>. Minimum range is 1 day. Maximum
+            range depends on <code>window</code>: 6 months for
+            <code>daily</code>, 7 years for <code>monthly</code>."
+          schema:
+            format: date-time
+            example: 2025-05-01T00:00:00.000Z
+            type: string
+        - name: endingBefore
+          required: true
+          in: query
+          description: "Exclusive end of the query date range in ISO 8601 format. Must be
+            after <code>startingOn</code>. Minimum range is 1 day. Maximum range
+            depends on <code>window</code>: 6 months for <code>daily</code>, 7
+            years for <code>monthly</code>."
+          schema:
+            format: date-time
+            example: 2025-06-01T00:00:00.000Z
+            type: string
+        - name: window
+          required: true
+          in: query
+          description: "Aggregation granularity for timeseries data. Determines the
+            maximum allowed date range: up to 6 months for <code>daily</code>, 7
+            years for <code>monthly</code>."
+          schema:
+            $ref: "#/components/schemas/BillingWindow"
+        - name: groupBy
+          required: false
+          in: query
+          description: The <code>dimension</code> grouping to use in the response instead
+            of the default product-based grouping. Set to <code>workspace</code>
+            to list credit consumption by Workspace. The <code>credits</code>
+            value may not be equal to the total of the Workspace dimensions
+            because some credits cannot be attributed to a Workspace. Use with
+            <code>workspaceIds</code> to limit the results to specific
+            Workspaces.
+          schema:
+            $ref: "#/components/schemas/WorkspaceGrouping"
+        - name: workspaceIds
+          required: false
+          in: query
+          description: The Workspaces to include in the <code>dimension</code> grouping in
+            the response. Requires <code>groupBy=workspace</code>. Specify up to
+            100 Workspaces by <code>id</code> (for example,
+            <code>workspaceIds=ws_1&workspaceIds=ws_2</code>). Omit and use only
+            <code>groupBy</code> to include all Workspaces. When set, the
+            <code>credits</code> value includes only the specified Workspaces.
+            If a specified Workspace has no credit consumption in a window, it
+            has no dimension entry for that window.
+          schema:
+            minItems: 1
+            maxItems: 100
+            uniqueItems: true
+            example:
+              - ws_1
+              - ws_2
+            type: array
+            items:
+              type: string
+      responses:
+        "200":
+          description: Credits timeseries data.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditsTimeseriesResponseDTO"
+        default:
+          description: Default error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultErrorDTO"
+      summary: Get credits timeseries
+      tags:
+        - billing
+      x-cribl-sdk-group: billing.credits.timeseries
+      x-cribl-sdk-name-override: list
+      x-speakeasy-group: billing.credits.timeseries
+      x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
+  /v1/organizations/{organizationId}/billing/credits/stats:
+    get:
+      description: Get credit balance totals, consumption totals, and contract date
+        ranges for the specified Organization.
+      operationId: v1.billing.getCreditsStats
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The <code>id</code> of the Organization.
+          schema:
+            type: string
+        - name: includeWorkspaces
+          required: false
+          in: query
+          description: Set to <code>true</code> to include per-Workspace credit
+            consumption in the response. Otherwise, <code>false</code>
+            (default).
+          schema:
+            example: true
+            type: boolean
+        - name: offset
+          required: false
+          in: query
+          description: "Starting point from which to retrieve Workspaces for this request.
+            Use with  <code>limit</code> to paginate the response into
+            manageable batches. Requires <code>includeWorkspaces=true</code>. "
+          schema:
+            minimum: 0
+            example: 0
+            type: integer
+        - name: limit
+          required: false
+          in: query
+          description: "Maximum number of Workspaces to return in the response for this
+            request. Use with  <code>offset</code> to paginate the response into
+            manageable batches. Requires <code>includeWorkspaces=true</code>. "
+          schema:
+            minimum: 1
+            maximum: 100
+            example: 10
+            type: integer
+      responses:
+        "200":
+          description: Credit balance and consumption totals.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditsStatsResponseDTO"
+        default:
+          description: Default error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultErrorDTO"
+      summary: Get credit balance and consumption
+      tags:
+        - billing
+      x-cribl-sdk-group: billing.credits.stats
+      x-cribl-sdk-name-override: list
+      x-speakeasy-group: billing.credits.stats
+      x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
+  /v1/organizations/{organizationId}/billing/credits/grants:
+    get:
+      description: Get credit grants (purchases, rollovers, and refunds) for the
+        specified Organization.
+      operationId: v1.billing.getCreditsGrants
+      parameters:
+        - name: organizationId
+          required: true
+          in: path
+          description: The <code>id</code> of the Organization.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Credit grants for the current contract.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreditGrantsResponseDTO"
+        default:
+          description: Default error response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultErrorDTO"
+      summary: Get credit grants
+      tags:
+        - billing
+      x-cribl-sdk-group: billing.credits.grants
+      x-cribl-sdk-name-override: list
+      x-speakeasy-group: billing.credits.grants
+      x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
   /v1/organizations/{organizationId}/workspaces:
     post:
       description: Create a new Workspace in the specified Organization.
@@ -245,8 +518,11 @@ paths:
       summary: Create a Workspace in the specified Organization
       tags:
         - workspaces
+      x-cribl-sdk-group: workspaces
+      x-cribl-sdk-name-override: create
       x-speakeasy-group: workspaces
       x-speakeasy-name-override: create
+      x-cribl-sdk-include: true
     get:
       description: Get a list of all Workspaces for the specified Organization.
       operationId: v1.workspaces.listWorkspaces
@@ -273,8 +549,11 @@ paths:
       summary: List all Workspaces for the specified Organization
       tags:
         - workspaces
+      x-cribl-sdk-group: workspaces
+      x-cribl-sdk-name-override: list
       x-speakeasy-group: workspaces
       x-speakeasy-name-override: list
+      x-cribl-sdk-include: true
   /v1/organizations/{organizationId}/workspaces/{workspaceId}:
     patch:
       description: Update the specified Workspace.
@@ -310,8 +589,11 @@ paths:
       summary: Update a Workspace
       tags:
         - workspaces
+      x-cribl-sdk-group: workspaces
+      x-cribl-sdk-name-override: update
       x-speakeasy-group: workspaces
       x-speakeasy-name-override: update
+      x-cribl-sdk-include: true
     delete:
       description: Delete the specified Workspace in the specified Organization.
       operationId: v1.workspaces.deleteWorkspace
@@ -340,8 +622,11 @@ paths:
       summary: Delete a Workspace
       tags:
         - workspaces
+      x-cribl-sdk-group: workspaces
+      x-cribl-sdk-name-override: delete
       x-speakeasy-group: workspaces
       x-speakeasy-name-override: delete
+      x-cribl-sdk-include: true
     get:
       description: Get the specified Workspace.
       operationId: v1.workspaces.getWorkspace
@@ -374,8 +659,11 @@ paths:
       summary: Get a Workspace
       tags:
         - workspaces
+      x-cribl-sdk-group: workspaces
+      x-cribl-sdk-name-override: get
       x-speakeasy-group: workspaces
       x-speakeasy-name-override: get
+      x-cribl-sdk-include: true
 info:
   title: Cribl.Cloud Public API
   description: Public API for the Cribl.Cloud platform. Powers the Speakeasy SDK.
@@ -387,6 +675,8 @@ info:
 tags:
   - name: apiCredentials
     description: Operations related to API credentials
+  - name: billing
+    description: Operations related to Billing and FinOps data
   - name: workspaces
     description: Operations related to Workspaces
   - name: health
@@ -415,6 +705,7 @@ components:
       enum:
         - owner
         - admin
+        - billing_reader
         - user
       description: Organization-level Role assigned to the API Credential.
       x-speakeasy-unknown-values: allow
@@ -727,6 +1018,316 @@ components:
           type: array
           items:
             type: string
+    CreditsUtilizationItemSchema:
+      type: object
+      properties:
+        date:
+          format: date-time
+          type: string
+          description: Date of the aggregation window in ISO 8601 format.
+          example: 2025-05-01T00:00:00.000Z
+        credits:
+          type: number
+          description: Number of credits consumed in the aggregation window.
+          example: 147722.91698535177
+      required:
+        - date
+        - credits
+    ContractUtilizationSchema:
+      type: object
+      properties:
+        contractStartDate:
+          format: date-time
+          type: string
+          description: Contract start date in ISO 8601 format.
+          example: 2025-04-29T00:00:00.000Z
+        contractEndDate:
+          format: date-time
+          type: string
+          description: Contract end date in ISO 8601 format. Present only when the
+            contract is closed.
+          example: 2025-05-30T00:00:00.000Z
+        items:
+          description: Cumulative credit utilization entries for the contract.
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditsUtilizationItemSchema"
+      required:
+        - contractStartDate
+        - items
+    ContractsUtilizationResponseDTO:
+      type: object
+      properties:
+        contracts:
+          description: Contract utilization data, grouped by contract period.
+          type: array
+          items:
+            $ref: "#/components/schemas/ContractUtilizationSchema"
+      required:
+        - contracts
+    BillingWindow:
+      type: string
+      enum:
+        - monthly
+        - daily
+      x-speakeasy-unknown-values: allow
+    CreditsTimeseriesDimensionSchema:
+      type: object
+      properties:
+        dimension:
+          type: string
+          description: Dimension label for the credit breakdown.
+          example: stream
+        credits:
+          type: number
+          description: Number of credits attributed to the dimension.
+          example: 42150.5
+      required:
+        - dimension
+        - credits
+    CreditsTimeseriesItemSchema:
+      type: object
+      properties:
+        date:
+          format: date-time
+          type: string
+          description: Date of the aggregation window in ISO 8601 format.
+          example: 2025-05-01T00:00:00.000Z
+        credits:
+          type: number
+          description: Total credits consumed in the aggregation window.
+          example: 147722.92
+        dimensions:
+          description: Credit breakdown by dimension.
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditsTimeseriesDimensionSchema"
+      required:
+        - date
+        - credits
+        - dimensions
+    CreditsTimeseriesResponseDTO:
+      type: object
+      properties:
+        items:
+          description: Credit timeseries data points.
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditsTimeseriesItemSchema"
+        count:
+          type: integer
+          description: Total number of items in the response.
+          example: 12
+      required:
+        - items
+        - count
+    WorkspaceGrouping:
+      type: string
+      enum:
+        - workspace
+      x-speakeasy-unknown-values: allow
+    CreditsStatsContractSchema:
+      type: object
+      properties:
+        startDate:
+          format: date-time
+          type: string
+          description: Contract start date in ISO 8601 format.
+          example: 2025-09-17T00:00:00.000Z
+        endDate:
+          format: date-time
+          type: string
+          description: Contract end date in ISO 8601 format. Present only when the
+            contract is closed.
+          example: 2026-08-02T00:00:00.000Z
+      required:
+        - startDate
+    WorkspaceCreditsBreakdownItemSchema:
+      type: object
+      properties:
+        date:
+          format: date-time
+          type: string
+          description: Date when the <code>credits</code> were consumed, in ISO 8601 format.
+          example: 2025-11-01T00:00:00.000Z
+        credits:
+          type: number
+          description: Number of credits that the Workspace consumed on <code>date</code>.
+          example: 42150.5
+      required:
+        - date
+        - credits
+    WorkspaceTrendDirection:
+      type: string
+      enum:
+        - increasing
+        - decreasing
+        - stable
+      description: Direction of the credit consumption trend for the Workspace between
+        the last two completed calendar months of the current contract.
+      x-speakeasy-unknown-values: allow
+    WorkspaceTrendSchema:
+      type: object
+      properties:
+        direction:
+          description: Direction of the credit consumption trend for the Workspace between
+            the last two completed calendar months of the current contract.
+          example: increasing
+          allOf:
+            - $ref: "#/components/schemas/WorkspaceTrendDirection"
+        percentageChange:
+          type: number
+          description: Percentage change in credit consumption for the Workspace between
+            the last two completed calendar months of the current contract. For
+            example, <code>50</code> means a 50% increase, and <code>-25</code>
+            means a 25% decrease. Changes greater than 999% are reported as
+            <code>999</code> or <code>-999</code> and set
+            <code>extremeThresholdReached</code> to <code>true</code>. If the
+            earlier month had no credit consumption, the value is
+            <code>0</code>. Omitted when the current contract has fewer than two
+            completed calendar months.
+          example: 12.5
+        extremeThresholdReached:
+          type: boolean
+          description: Set to <code>true</code> if the percentage change between the last
+            two completed calendar months was greater than 999% in either
+            direction. Otherwise, omitted.
+      required:
+        - direction
+    WorkspaceConsumptionSchema:
+      type: object
+      properties:
+        workspaceId:
+          type: string
+          description: The <code>id</code> of the Workspace.
+          example: ws_1
+        monthlyAverageCredits:
+          type: number
+          description: Average credits consumed by the Workspace per calendar month over
+            the current contract period. If the contract started mid-month, the
+            partial first month counts as one full month in the average. The
+            credits for the partial month are not prorated.
+          example: 42150.5
+        thisCalendarMonthCredits:
+          type: number
+          description: Credits consumed by the Workspace in the current calendar month,
+            from the start of the month (UTC) up to the latest available data.
+          example: 147722.92
+        trailingCreditsBreakdown:
+          description: Daily credits consumed by the Workspace over the trailing 30 days,
+            ending today (UTC). The 30 days do not align with calendar months
+            and might span two calendar months. Includes credits consumed during
+            the current contract only. Omitted unless the current contract was
+            in effect on the first day of the trailing 30 days.
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkspaceCreditsBreakdownItemSchema"
+        trend:
+          description: Month-over-month trend of credit consumption for the Workspace,
+            comparing the last two completed calendar months of the current
+            contract. Omitted when the current contract has fewer than two
+            completed calendar months.
+          allOf:
+            - $ref: "#/components/schemas/WorkspaceTrendSchema"
+      required:
+        - workspaceId
+        - monthlyAverageCredits
+        - thisCalendarMonthCredits
+    WorkspaceConsumptionSectionSchema:
+      type: object
+      properties:
+        items:
+          description: Per-Workspace credit consumption entries for the current contract
+            period. Includes only Workspaces that appear in the billing data for
+            the current contract. Consumption from before the current contract
+            is not attributed to any Workspace.
+          type: array
+          items:
+            $ref: "#/components/schemas/WorkspaceConsumptionSchema"
+        total:
+          type: integer
+          description: Total number of matching Workspaces. Paginate with
+            <code>limit</code> and <code>offset</code> to retrieve every
+            matching Workspace.
+          example: 12
+      required:
+        - items
+        - total
+    CreditsStatsResponseDTO:
+      type: object
+      properties:
+        totalCreditsRemaining:
+          type: number
+          description: Credits remaining under the current contract.
+          example: 5127123.69
+        totalCreditsUsed:
+          type: number
+          description: Credits consumed under the current contract.
+          example: 2555625.49
+        totalCreditsAcquired:
+          type: number
+          description: Credits acquired under the current contract.
+          example: 11061354.6
+        contracts:
+          description: All contracts for the Organization, ordered by contract start date
+            in reverse chronological order (newest first).
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditsStatsContractSchema"
+        workspaces:
+          description: Per-Workspace credit consumption for the Organization. Omitted
+            unless <code>includeWorkspaces=true</code>.
+          allOf:
+            - $ref: "#/components/schemas/WorkspaceConsumptionSectionSchema"
+      required:
+        - totalCreditsRemaining
+        - totalCreditsUsed
+        - totalCreditsAcquired
+    CreditGrantType:
+      type: string
+      enum:
+        - Refund
+        - Rollover
+        - Purchased
+      description: Type of the credit grant.
+      x-speakeasy-unknown-values: allow
+    CreditGrantSchema:
+      type: object
+      properties:
+        date:
+          format: date-time
+          type: string
+          description: Date the grant was issued, in ISO 8601 format.
+          example: 2025-10-29T00:00:00.000Z
+        creditsAcquired:
+          type: number
+          description: Number of credits acquired by the grant.
+          example: 6000000
+        type:
+          description: Type of the credit grant.
+          example: Purchased
+          allOf:
+            - $ref: "#/components/schemas/CreditGrantType"
+      required:
+        - date
+        - creditsAcquired
+        - type
+    CreditGrantsResponseDTO:
+      type: object
+      properties:
+        items:
+          description: Credit grants for the current contract. Listed in reverse
+            chronologial order by grant date (newest first).
+          type: array
+          items:
+            $ref: "#/components/schemas/CreditGrantSchema"
+        count:
+          type: integer
+          description: Total number of items in the response.
+          example: 3
+      required:
+        - items
+        - count
     AWSRegions:
       type: string
       enum:
