@@ -2,8 +2,8 @@ speakeasyVersion: 1.795.1
 sources:
     Cribl Cloud Management API:
         sourceNamespace: cribl-cloud-management-api
-        sourceRevisionDigest: sha256:1eaa211c894b44b2abc6795067df9d2292386945b19ad82fbb863d769a8ea301
-        sourceBlobDigest: sha256:eccfe34b7970af39365b1dfd2c0b84acb516f3fc1883022e065314dcf6c1c9a4
+        sourceRevisionDigest: sha256:26a4bc5a20c8bea6b253a9c6968acd4d5047693aa2c8be0ed4d8e7c9de53b879
+        sourceBlobDigest: sha256:ab844089a9308d5d23008f6184e59adc324af20410afaacc4edd9f896654b0dd
         tags:
             - latest
             - "1.0"
@@ -11,10 +11,10 @@ targets:
     cribl-mgmt-plane:
         source: Cribl Cloud Management API
         sourceNamespace: cribl-cloud-management-api
-        sourceRevisionDigest: sha256:1eaa211c894b44b2abc6795067df9d2292386945b19ad82fbb863d769a8ea301
-        sourceBlobDigest: sha256:eccfe34b7970af39365b1dfd2c0b84acb516f3fc1883022e065314dcf6c1c9a4
+        sourceRevisionDigest: sha256:26a4bc5a20c8bea6b253a9c6968acd4d5047693aa2c8be0ed4d8e7c9de53b879
+        sourceBlobDigest: sha256:ab844089a9308d5d23008f6184e59adc324af20410afaacc4edd9f896654b0dd
         codeSamplesNamespace: cribl-cloud-management-api-python-code-samples
-        codeSamplesRevisionDigest: sha256:2008a68aeba60bc6b71d090e02ad33b4e55e9432ccf05c8e0d619e19753780cc
+        codeSamplesRevisionDigest: sha256:abed9e8bc4f5c0fedf1a794e54183e1a94c31af5f970b391c89dc517ad29f32a
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.795.1

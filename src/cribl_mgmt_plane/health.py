@@ -75,7 +75,11 @@ class Health(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["health"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "health",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "get",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -158,7 +162,11 @@ class Health(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["health"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "health",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "get",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
