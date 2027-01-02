@@ -84,7 +84,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "list",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -178,7 +182,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "list",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -298,7 +306,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "create",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -424,7 +436,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "create",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -558,7 +574,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "update",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -684,7 +704,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "update",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -779,7 +803,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "delete",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -874,7 +902,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "delete",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -969,7 +1001,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "get",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
@@ -1064,7 +1100,11 @@ class APICredentials(BaseSDK):
                     self.sdk_configuration.security, models.Security
                 ),
                 tags=["apiCredentials"],
-                extensions=None,
+                extensions={
+                    "x-cribl-sdk-group": "apiCredentials",
+                    "x-cribl-sdk-include": True,
+                    "x-cribl-sdk-name-override": "get",
+                },
             ),
             request=req,
             is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
